@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#172b4d">
+<title>DESTA — Professional CV Builder</title>
+<style>
+:root{--navy:#172b4d;--blue:#315b91;--ink:#263449;--muted:#68778b;--line:#dce3ec;--paper:#fff;--bg:#f3f6fa;--soft:#eaf0f7;--accent:#315b91}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,textarea,select{font:inherit}
+.topbar{background:var(--navy);color:white;padding:16px max(22px,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{font-weight:850;letter-spacing:2px;font-size:20px}.brand small{display:block;font-size:10px;font-weight:500;letter-spacing:2.5px;color:#c6d4e6;margin-top:2px}.top-actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:0;border-radius:9px;padding:10px 15px;font-weight:700;cursor:pointer}.btn-light{background:#fff;color:var(--navy)}.btn-outline{background:transparent;color:white;border:1px solid #8194ad}.btn-primary{background:var(--blue);color:white}.btn-soft{background:var(--soft);color:var(--navy)}.wrap{max-width:1180px;margin:28px auto;padding:0 18px}.intro{margin-bottom:22px}.eyebrow{color:var(--blue);font-weight:800;font-size:11px;letter-spacing:2px;text-transform:uppercase}.intro h1{font-size:clamp(25px,4vw,36px);margin:7px 0;color:var(--navy);letter-spacing:-1px}.intro p{margin:0;color:var(--muted);line-height:1.6}.layout{display:grid;grid-template-columns:minmax(300px,420px) minmax(0,1fr);gap:22px;align-items:start}.panel,.preview-shell{background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 28px #172b4d0a}.panel{padding:20px}.panel h2{font-size:17px;color:var(--navy);margin:0 0 5px}.panel .hint{font-size:12px;color:var(--muted);margin:0 0 18px;line-height:1.5}.field{margin:0 0 13px}.field label{display:block;font-size:12px;font-weight:750;color:#40516a;margin-bottom:6px}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px 11px;background:#fbfcfe;color:var(--ink);outline:none}.field input:focus,.field textarea:focus{border-color:#6487b5;box-shadow:0 0 0 3px #315b9115}.field textarea{min-height:78px;resize:vertical;line-height:1.5}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.section-head{display:flex;align-items:center;gap:10px;margin:20px 0 12px}.section-head:after{content:"";height:1px;background:var(--line);flex:1}.section-head span{font-size:11px;font-weight:850;letter-spacing:1.3px;color:var(--blue);text-transform:uppercase}.preview-shell{padding:14px;position:sticky;top:14px}.preview-label{display:flex;justify-content:space-between;align-items:center;margin:2px 3px 12px;color:var(--muted);font-size:11px;font-weight:750;letter-spacing:1px;text-transform:uppercase}.paper{background:var(--paper);border:1px solid #e4e9ef;min-height:820px;padding:42px 43px;box-shadow:0 4px 18px #172b4d0b}.cv-head{border-bottom:3px solid var(--navy);padding-bottom:20px;margin-bottom:23px}.cv-name{font-size:30px;line-height:1.1;letter-spacing:-.8px;font-weight:850;color:var(--navy);margin:0 0 7px;text-transform:uppercase;overflow-wrap:anywhere}.cv-role{font-size:13px;font-weight:750;letter-spacing:1.6px;text-transform:uppercase;color:var(--blue);margin-bottom:13px}.contact{display:flex;flex-wrap:wrap;gap:7px 17px;color:#5d6b7d;font-size:10px}.cv-section{margin:0 0 19px}.cv-section h3{font-size:11px;letter-spacing:1.7px;text-transform:uppercase;color:var(--navy);border-bottom:1px solid #ccd6e2;padding-bottom:7px;margin:0 0 10px}.cv-section p{font-size:11px;line-height:1.65;color:#425168;margin:0;white-space:pre-line;overflow-wrap:anywhere}.entry{margin:0 0 12px}.entry-top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.entry-title{font-size:11px;font-weight:800;color:#24364f}.entry-date{font-size:10px;color:#718096;white-space:nowrap}.entry-sub{font-size:10px;color:#536984;font-weight:650;margin:3px 0 4px}.skills{display:flex;flex-wrap:wrap;gap:6px}.skill{font-size:10px;color:#294568;background:#edf2f8;border:1px solid #dce5ef;padding:5px 8px;border-radius:4px}.empty{color:#9aa6b5!important;font-style:italic}.footer-note{text-align:center;color:#8491a2;font-size:11px;margin:17px 0 4px}.notice{background:#f7f9fc;border:1px solid var(--line);border-radius:9px;padding:11px 12px;font-size:11px;color:#627187;line-height:1.5;margin-top:14px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.preview-shell{position:static}.paper{padding:30px 25px;min-height:unset}.topbar{align-items:flex-start;flex-direction:column}.top-actions{width:100%}.top-actions .btn{flex:1}}
+@media(max-width:430px){.two{grid-template-columns:1fr}.paper{padding:25px 18px}.cv-name{font-size:25px}.entry-top{display:block}.entry-date{display:block;margin-top:3px}}
+@media print{body{background:white}.topbar,.intro,.panel,.preview-label,.footer-note{display:none!important}.wrap{max-width:none;margin:0;padding:0}.layout{display:block}.preview-shell{border:0;box-shadow:none;padding:0;position:static}.paper{border:0;box-shadow:none;padding:12mm 13mm;min-height:0}.cv-name{font-size:25pt}.cv-section{break-inside:avoid}.entry{break-inside:avoid}@page{size:A4;margin:0}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">DESTA <small>PROFESSIONAL CV BUILDER</small></div>
+  <div class="top-actions">
+    <button class="btn btn-outline" onclick="resetForm()">Reset</button>
+    <button class="btn btn-light" onclick="window.print()">Download CV / PDF ↗</button>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <div class="eyebrow">Career profile • Resume studio</div>
+    <h1>Build a CV that gets noticed.</h1>
+    <p>Isi informasi di sebelah kiri. CV profesionalmu akan diperbarui otomatis di sebelah kanan dan siap disimpan sebagai PDF.</p>
+  </div>
+  <div class="layout">
+    <section class="panel">
+      <h2>Data diri & pengalaman</h2>
+      <p class="hint">Gunakan informasi yang benar dan singkat. Bagian yang belum diisi tidak akan ditampilkan pada CV.</p>
+      <div class="section-head"><span>Personal information</span></div>
+      <div class="field"><label for="name">Nama lengkap</label><input id="name" placeholder="Contoh: Andini Putri" value="Nama Lengkap" /></div>
+      <div class="field"><label for="role">Posisi yang dilamar / profesi</label><input id="role" placeholder="Contoh: Administrative Staff" value="Professional Candidate" /></div>
+      <div class="two">
+        <div class="field"><label for="email">Email</label><input id="email" type="email" placeholder="nama@email.com" /></div>
+        <div class="field"><label for="phone">Nomor telepon</label><input id="phone" placeholder="+62 8xx xxxx xxxx" /></div>
+      </div>
+      <div class="field"><label for="location">Domisili</label><input id="location" placeholder="Kota, Provinsi" /></div>
+      <div class="field"><label for="linkedin">LinkedIn / Portfolio (opsional)</label><input id="linkedin" placeholder="linkedin.com/in/namamu" /></div>
+      <div class="section-head"><span>Professional summary</span></div>
+      <div class="field"><label for="summary">Ringkasan profil</label><textarea id="summary" placeholder="Tuliskan 2–4 kalimat tentang pengalaman, keahlian utama, dan nilai yang bisa kamu berikan."></textarea></div>
+      <div class="section-head"><span>Work experience</span></div>
+      <div class="field"><label for="job">Jabatan / posisi</label><input id="job" placeholder="Contoh: Admin Intern" /></div>
+      <div class="field"><label for="company">Perusahaan</label><input id="company" placeholder="Nama perusahaan" /></div>
+      <div class="field"><label for="period">Periode kerja</label><input id="period" placeholder="Jan 2024 – Des 2025" /></div>
+      <div class="field"><label for="details">Tanggung jawab & pencapaian</label><textarea id="details" placeholder="Tuliskan tugas dan pencapaian. Pisahkan tiap poin dengan baris baru."></textarea></div>
+      <div class="section-head"><span>Education</span></div>
+      <div class="field"><label for="school">Institusi pendidikan</label><input id="school" placeholder="Nama sekolah / universitas" /></div>
+      <div class="two">
+        <div class="field"><label for="major">Jurusan</label><input id="major" placeholder="Jurusan / program studi" /></div>
+        <div class="field"><label for="grad">Tahun</label><input id="grad" placeholder="2021 – 2025" /></div>
+      </div>
+      <div class="section-head"><span>Skills & additional</span></div>
+      <div class="field"><label for="skills">Keahlian (pisahkan dengan koma)</label><textarea id="skills" placeholder="Microsoft Office, Komunikasi, Problem Solving"></textarea></div>
+      <div class="field"><label for="languages">Bahasa</label><input id="languages" placeholder="Indonesia (aktif), Inggris (menengah)" /></div>
+      <div class="field"><label for="certs">Sertifikasi / pelatihan (opsional)</label><textarea id="certs" placeholder="Nama sertifikat atau pelatihan"></textarea></div>
+      <div class="notice">Tips: untuk lamaran kerja, sesuaikan ringkasan dan keahlian dengan posisi yang dituju. Hindari mencantumkan data sensitif seperti nomor identitas.</div>
+    </section>
+    <section class="preview-shell">
+      <div class="preview-label"><span>Live preview</span><span>A4 • ATS-friendly layout</span></div>
+      <article class="paper" id="paper">
+        <header class="cv-head">
+          <h2 class="cv-name" id="v-name">NAMA LENGKAP</h2>
+          <div class="cv-role" id="v-role">PROFESSIONAL CANDIDATE</div>
+          <div class="contact" id="v-contact"></div>
+        </header>
+        <section class="cv-section" id="s-summary"><h3>Professional Summary</h3><p id="v-summary" class="empty">Ringkasan profesional akan muncul di sini.</p></section>
+        <section class="cv-section" id="s-experience"><h3>Work Experience</h3><div class="entry"><div class="entry-top"><span class="entry-title" id="v-job">Posisi pekerjaan</span><span class="entry-date" id="v-period"></span></div><div class="entry-sub" id="v-company"></div><p id="v-details" class="empty">Pengalaman kerja akan muncul di sini.</p></div></section>
+        <section class="cv-section" id="s-education"><h3>Education</h3><div class="entry"><div class="entry-top"><span class="entry-title" id="v-school">Institusi pendidikan</span><span class="entry-date" id="v-grad"></span></div><div class="entry-sub" id="v-major"></div></div></section>
+        <section class="cv-section" id="s-skills"><h3>Core Skills</h3><div class="skills" id="v-skills"><span class="skill">Keahlianmu</span></div></section>
+        <section class="cv-section" id="s-languages"><h3>Languages</h3><p id="v-languages"></p></section>
+        <section class="cv-section" id="s-certs"><h3>Certifications & Training</h3><p id="v-certs"></p></section>
+      </article>
+      <div class="footer-note">DESTA • Make your next career move with confidence.</div>
+    </section>
+  </div>
+</main>
+<script>
+const ids=['name','role','email','phone','location','linkedin','summary','job','company','period','details','school','major','grad','skills','languages','certs'];
+const val=id=>document.getElementById(id).value.trim();
+const put=(id,text,placeholder='')=>{const el=document.getElementById(id);el.textContent=text||placeholder;el.classList.toggle('empty',!text)};
+function update(){
+ put('v-name',val('name')||'NAMA LENGKAP');put('v-role',val('role')||'PROFESSIONAL CANDIDATE');
+ const contact=[val('email'),val('phone'),val('location'),val('linkedin')].filter(Boolean);
+ document.getElementById('v-contact').replaceChildren(...contact.map(t=>{const s=document.createElement('span');s.textContent=t;return s}));
+ put('v-summary',val('summary'),'Ringkasan profesional akan muncul di sini.');
+ put('v-job',val('job'),'Posisi pekerjaan');put('v-period',val('period'));put('v-company',val('company'));put('v-details',val('details'),'Pengalaman kerja akan muncul di sini.');
+ put('v-school',val('school'),'Institusi pendidikan');put('v-major',val('major'));put('v-grad',val('grad'));
+ const skills=val('skills').split(',').map(s=>s.trim()).filter(Boolean);const holder=document.getElementById('v-skills');holder.replaceChildren(...skills.map(t=>{const s=document.createElement('span');s.className='skill';s.textContent=t;return s}));if(!skills.length){const s=document.createElement('span');s.className='skill';s.textContent='Keahlianmu';holder.append(s)}
+ put('v-languages',val('languages'));put('v-certs',val('certs'));
+ document.getElementById('s-languages').style.display=val('languages')?'':'none';
+ document.getElementById('s-certs').style.display=val('certs')?'':'none';
+}
+ids.forEach(id=>document.getElementById(id).addEventListener('input',update));
+function resetForm(){if(confirm('Hapus semua isian dan mulai dari awal?')){ids.forEach(id=>document.getElementById(id).value='');update()}}
+update();
+</script>
+</body>
+</html>
